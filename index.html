@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exame de Consciência</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 120%22%3E%3Cg fill=%22none%22 stroke=%22%23663300%22 stroke-linecap=%22butt%22%3E%3Cpath d=%22M22 34 L78 92 M78 34 L22 92%22 stroke-width=%229%22/%3E%3Cpath d=%22M50 8 L50 100%22 stroke-width=%2210%22/%3E%3Cpath d=%22M50 10 C 84 2 86 48 52 50 L48 50%22 stroke-width=%229%22/%3E%3C/g%3E%3Ctext x=%224%22 y=%22114%22 font-family=%22Times New Roman, serif%22 font-size=%2226%22 fill=%22%23663300%22%3EA%3C/text%3E%3Ctext x=%2274%22 y=%22114%22 font-family=%22Times New Roman, serif%22 font-size=%2226%22 fill=%22%23663300%22%3E%26%23937;%3C/text%3E%3C/svg%3E">
+<style>
+  body[data-tema="claro"] {
+    --fundo:#e9e2d0; --texto:#111; --marrom:#663300; --linha:#8a6a3d;
+    --cab:#dcd0b4; --campo:#f6f0e0; --botao:#d6c39a;
+  }
+  body[data-tema="escuro"] {
+    --fundo:#2a2318; --texto:#e8dcc4; --marrom:#e8b97c; --linha:#9a7b4f;
+    --cab:#3a2f20; --campo:#302819; --botao:#4a3c26;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin:0; background:var(--fundo); color:var(--texto);
+    font-family: "Times New Roman", Times, serif; font-size:1.0625rem; line-height:1.55;
+  }
+  .topo {
+    background:var(--cab); border-bottom:1px solid var(--linha);
+    padding:10px 16px; display:flex; gap:10px; align-items:center; flex-wrap:wrap;
+    position:sticky; top:0; z-index:2;
+  }
+  #busca {
+    flex:1; min-width:180px; font-family:inherit; font-size:1rem; padding:7px 10px;
+    border:1px solid var(--linha); background:var(--campo); color:var(--texto); border-radius:3px;
+  }
+  .botao-seta {
+    font-family:inherit; font-size:.95rem; font-weight:bold; color:var(--marrom);
+    background:var(--botao); border:1px solid var(--linha); border-radius:4px;
+    padding:6px 12px; cursor:pointer; margin:4px 0 10px;
+  }
+  main, #detalhe { max-width:760px; margin:0 auto; padding:8px 18px 40px; }
+  h1.titulo-site {
+    color:var(--marrom); text-transform:uppercase; text-align:center;
+    font-size:1.7rem; margin:22px 0 18px; font-weight:bold;
+  }
+  .parte {
+    color:var(--marrom); text-transform:uppercase; text-align:center; font-weight:bold;
+    text-decoration:underline; font-size:1.15rem; margin:26px 0 2px;
+  }
+  .intervalo { text-align:center; color:var(--marrom); font-weight:bold; margin-bottom:12px; }
+  .linha { margin:9px 0 9px 18px; }
+  .link { color:var(--marrom); text-decoration:underline; cursor:pointer; font-weight:normal; }
+  .link:hover { opacity:.8; }
+  .vazio { text-align:center; margin-top:40px; color:var(--texto); }
+  .mais { display:block; margin:14px auto; }
+  #detalhe .cab { font-style:italic; text-align:center; color:var(--marrom); margin-bottom:8px; }
+  #d-titulo {
+    color:var(--marrom); text-transform:uppercase; text-align:center;
+    font-size:1.3rem; margin:14px 0 18px; font-weight:bold; text-decoration:underline;
+  }
+  #d-texto { text-align:justify; font-size:1.1rem; line-height:1.75; white-space:pre-wrap; }
+  #d-ref { font-style:italic; color:var(--marrom); margin-top:18px; }
+  .obs { border:1px solid var(--linha); background:var(--campo); padding:10px 14px; margin-top:16px; }
+  .ajuste { display:flex; gap:6px; }
+  .ajuste .botao-seta { margin:0; font-size:1rem; padding:6px 12px; }
+  .clicavel { cursor:pointer; }
+  .clicavel:hover { text-decoration:none; }
+  .simbolo { text-align:center; color:var(--marrom); margin:18px 0 0; }
+  .simbolo svg { display:inline-block; }
+  footer { text-align:center; font-size:.85rem; color:var(--linha); padding:0 16px 26px; }
+</style>
+</head>
+<body data-tema="claro">
+
+<header class="topo">
+  <input id="busca" type="search" placeholder="Busque: confissão, contrição, escrúpulo..." autocomplete="off">
+  <div class="ajuste">
+    <button id="menos" class="botao-seta" type="button" aria-label="Diminuir o tamanho da letra">A&minus;</button>
+    <button id="mais" class="botao-seta" type="button" aria-label="Aumentar o tamanho da letra">A+</button>
+  </div>
+  <button id="tema" class="botao-seta" type="button">☾ Escuro</button>
+</header>
+
+<div class="simbolo"><svg viewBox="0 0 100 120" width="64" height="77" role="img" aria-label="Cristograma: Chi-Rho com Alfa e Ômega"><g fill="none" stroke="currentColor" stroke-linecap="butt"><path d="M22 34 L78 92 M78 34 L22 92" stroke-width="9"/><path d="M50 8 L50 100" stroke-width="10"/><path d="M50 10 C 84 2 86 48 52 50 L48 50" stroke-width="9"/></g><text x="4" y="114" font-family="Times New Roman, serif" font-size="26" fill="currentColor">A</text><text x="74" y="114" font-family="Times New Roman, serif" font-size="26" fill="currentColor">&#937;</text></svg></div>
+<h1 class="titulo-site">Exame de Consciência</h1>
+
+<main id="lista"></main>
+
+<section id="detalhe" hidden>
+  <button class="botao-seta" id="voltar" type="button">◄ Voltar</button>
+  <div class="cab" id="d-cab"></div>
+  <h2 id="d-titulo"></h2>
+  <div id="d-texto"></div>
+  <p id="d-ref" hidden></p>
+  <div class="obs" id="d-obs" hidden></div>
+</section>
+
+<footer>Uso pessoal. Resumo de um vídeo do canal Por amor a Cristo e a Igreja, com base no CIC 1454, 1456 e 1857.</footer>
+
+<script>
+const ITENS = [{"numero": 1, "rotulo": "Pergunta 01", "tema": "Exame de Consciência", "secao": "Parte I – Natureza e Fundamento", "pergunta": "Por que muitas pessoas têm um \"branco\" na fila da confissão ou saem com a sensação de que não se confessaram bem?", "resposta_oficial": "O problema não é a memória, mas a falta do exame de consciência ou o fato de ele ter sido feito do jeito errado. Sem preparação prévia, o penitente se lembra apenas de dois pecados, sente que esqueceu algo grave e acaba repetindo o que disse na confissão anterior.", "palavras_chave": ["exame de consciencia", "confissao", "escrupulo", "contricao"], "referencia_biblica": "", "observacao": "Fonte: canal Por amor a Cristo e a Igreja (vídeo no YouTube); CIC 1454, 1456 e 1857; método inspirado em Santo Inácio de Loiola."}, {"numero": 2, "rotulo": "Pergunta 02", "tema": "Exame de Consciência", "secao": "Parte I – Natureza e Fundamento", "pergunta": "Quais são os dois extremos errados ao se preparar para a confissão?", "resposta_oficial": "O primeiro extremo é ir para o confessionário sem fazer exame de consciência algum; o segundo extremo, oposto, é examinar-se com tanta ansiedade e rigor excessivo que a pessoa termina sem paz nenhuma. Nem a negligência nem a angústia são o caminho correto.", "palavras_chave": ["exame de consciencia", "confissao", "escrupulo", "contricao"], "referencia_biblica": "", "observacao": "Fonte: canal Por amor a Cristo e a Igreja (vídeo no YouTube); CIC 1454, 1456 e 1857; método inspirado em Santo Inácio de Loiola."}, {"numero": 3, "rotulo": "Pergunta 03", "tema": "Exame de Consciência", "secao": "Parte I – Natureza e Fundamento", "pergunta": "O que é, afinal, o exame de consciência?", "resposta_oficial": "É olhar para a própria vida diante de Deus, com sinceridade, para reconhecer onde se amou e onde se deixou de amar. Não é um interrogatório que fazemos contra nós mesmos \"com a luz na cara\", mas uma conversa com Quem nos ama e já sabe de tudo.", "palavras_chave": ["exame de consciencia", "confissao", "escrupulo", "contricao"], "referencia_biblica": "", "observacao": "Fonte: canal Por amor a Cristo e a Igreja (vídeo no YouTube); CIC 1454, 1456 e 1857; método inspirado em Santo Inácio de Loiola."}, {"numero": 4, "rotulo": "Pergunta 04", "tema": "Exame de Consciência", "secao": "Parte I – Natureza e Fundamento", "pergunta": "Qual deve ser o espelho do exame de consciência segundo a Igreja?", "resposta_oficial": "O espelho não é o nosso humor do dia, mas a Palavra de Deus. O Catecismo da Igreja Católica (CIC 1454) ensina que a preparação para o sacramento deve ser feita à luz da Palavra de Deus, sugerindo como textos mais adequados os 10 Mandamentos, o Sermão da Montanha e os ensinamentos dos Apóstolos.", "palavras_chave": ["exame de consciencia", "confissao", "escrupulo", "contricao"], "referencia_biblica": "", "observacao": "Fonte: canal Por amor a Cristo e a Igreja (vídeo no YouTube); CIC 1454, 1456 e 1857; método inspirado em Santo Inácio de Loiola."}, {"numero": 5, "rotulo": "Pergunta 05", "tema": "Exame de Consciência", "secao": "Parte II – O Método dos Cinco Passos", "pergunta": "Quanto tempo leva e em quem se inspira o método proposto?", "resposta_oficial": "Qualquer pessoa consegue fazê-lo em 10 a 15 minutos. Ele é inspirado nos ensinamentos de Santo Inácio de Loiola e divide-se em cinco passos simples e ordenados.", "palavras_chave": ["exame de consciencia", "confissao", "escrupulo", "contricao"], "referencia_biblica": "", "observacao": "Fonte: canal Por amor a Cristo e a Igreja (vídeo no YouTube); CIC 1454, 1456 e 1857; método inspirado em Santo Inácio de Loiola."}, {"numero": 6, "rotulo": "Pergunta 06", "tema": "Exame de Consciência", "secao": "Parte II – O Método dos Cinco Passos", "pergunta": "Qual é o primeiro passo e por que ele muda todo o exame?", "resposta_oficial": "O primeiro passo é pedir luz. Antes de listar pecados, deve-se parar, fazer o sinal da cruz e pedir ao Espírito Santo: \"Senhor, mostra-me a minha vida como Tu a vês\". Sem esse pedido, o exame vira uma fria auditoria; com ele, transforma-se em oração.", "palavras_chave": ["exame de consciencia", "confissao", "escrupulo", "contricao"], "referencia_biblica": "", "observacao": "Fonte: canal Por amor a Cristo e a Igreja (vídeo no YouTube); CIC 1454, 1456 e 1857; método inspirado em Santo Inácio de Loiola."}, {"numero": 7, "rotulo": "Pergunta 07", "tema": "Exame de Consciência", "secao": "Parte II – O Método dos Cinco Passos", "pergunta": "Qual é o segundo passo, que quase todo mundo pula, e por que ele é indispensável?", "resposta_oficial": "É agradecer antes de olhar para o que se fez de errado: agradecer pela saúde, pelas pessoas, pelo dia e pelas graças recebidas sem sequer notar. Isso é indispensável por duas razões:\n\n• Compreensão do pecado: o pecado só se entende bem à luz da gratidão, pois quando se percebe o quanto se recebeu, ele aparece pelo que realmente é — uma resposta fraca ao amor.\n\n• Serenidade interior: a gratidão acalma; quem começa o exame agradecendo tem muito menos chance de terminá-lo desesperado.", "palavras_chave": ["exame de consciencia", "confissao", "escrupulo", "contricao"], "referencia_biblica": "", "observacao": "Fonte: canal Por amor a Cristo e a Igreja (vídeo no YouTube); CIC 1454, 1456 e 1857; método inspirado em Santo Inácio de Loiola."}, {"numero": 8, "rotulo": "Pergunta 08", "tema": "Exame de Consciência", "secao": "Parte II – O Método dos Cinco Passos", "pergunta": "Como fazer o terceiro passo — a revisão propriamente dita — sem ficar divagando?", "resposta_oficial": "É preciso adotar um critério objetivo em vez de tentar examinar tudo de uma vez. Existem duas formas muito boas:\n\n1. Seguir os 10 Mandamentos em três direções: em relação a Deus (oração, respeito ao Seu nome, Missa aos domingos), em relação ao próximo (paciência com a família, maledicência, mentira, rancor, justiça no trabalho) e em relação a si mesmo e ao corpo (pureza, descanso, comida e uso do tempo).\n\n2. Olhar para os deveres do próprio estado de vida: como pai ou mãe trata os filhos e o cônjuge; como filho trata os pais; como estudante, trabalhador, patrão ou empregado cumpre suas obrigações. É nos deveres cotidianos que acontece a maioria dos pecados concretos, muitas vezes esquecidos por quem busca apenas \"grandes pecados\".", "palavras_chave": ["exame de consciencia", "confissao", "escrupulo", "contricao"], "referencia_biblica": "", "observacao": "Fonte: canal Por amor a Cristo e a Igreja (vídeo no YouTube); CIC 1454, 1456 e 1857; método inspirado em Santo Inácio de Loiola."}, {"numero": 9, "rotulo": "Pergunta 09", "tema": "Exame de Consciência", "secao": "Parte II – O Método dos Cinco Passos", "pergunta": "Como responder às perguntas durante a revisão?", "resposta_oficial": "Não se deve responder com sentimento de culpa, mas com honestidade objetiva: sim ou não, quando foi e quantas vezes mais ou menos. É exatamente essa clareza que importa na hora da confissão.", "palavras_chave": ["exame de consciencia", "confissao", "escrupulo", "contricao"], "referencia_biblica": "", "observacao": "Fonte: canal Por amor a Cristo e a Igreja (vídeo no YouTube); CIC 1454, 1456 e 1857; método inspirado em Santo Inácio de Loiola."}, {"numero": 10, "rotulo": "Pergunta 10", "tema": "Exame de Consciência", "secao": "Parte II – O Método dos Cinco Passos", "pergunta": "Em que consiste o quarto passo — pedir perdão e propor a emenda?", "resposta_oficial": "Terminada a revisão, volta-se para Deus dizendo com as próprias palavras que se lamenta o erro. Esse arrependimento é o centro do processo e o Catecismo o chama de contrição: a dor da alma e a detestação do pecado cometido, unidas à resolução de não tornar a pecar.\n\nO propósito de emenda precisa ser pequeno e realista. Em vez de prometer \"nunca mais cair\" — resoluções gigantes costumam falhar sempre —, deve-se assumir um passo concreto, como rezar antes de dormir, segurar a língua à mesa ou abandonar determinado hábito.", "palavras_chave": ["exame de consciencia", "confissao", "escrupulo", "contricao"], "referencia_biblica": "", "observacao": "Fonte: canal Por amor a Cristo e a Igreja (vídeo no YouTube); CIC 1454, 1456 e 1857; método inspirado em Santo Inácio de Loiola."}, {"numero": 11, "rotulo": "Pergunta 11", "tema": "Exame de Consciência", "secao": "Parte II – O Método dos Cinco Passos", "pergunta": "Como deve ser feito o quinto passo, no confessionário?", "resposta_oficial": "Começa-se dizendo há quanto tempo foi a última confissão e, em seguida, apresentam-se os pecados sem rodeios: primeiro os graves, depois os leves.", "palavras_chave": ["exame de consciencia", "confissao", "escrupulo", "contricao"], "referencia_biblica": "", "observacao": "Fonte: canal Por amor a Cristo e a Igreja (vídeo no YouTube); CIC 1454, 1456 e 1857; método inspirado em Santo Inácio de Loiola."}, {"numero": 12, "rotulo": "Pergunta 12", "tema": "Exame de Consciência", "secao": "Parte II – O Método dos Cinco Passos", "pergunta": "O que define um pecado grave e o que o Catecismo exige na confissão?", "resposta_oficial": "O Catecismo ensina (CIC 1857) que o pecado grave (mortal) exige três condições ao mesmo tempo: matéria grave, plena consciência e pleno consentimento. Conforme o CIC 1456, os pecados graves ainda não confessados devem ser levados à confissão pelo tipo (espécie) e, tanto quanto se lembre, pelo número.", "palavras_chave": ["exame de consciencia", "confissao", "escrupulo", "contricao"], "referencia_biblica": "", "observacao": "Fonte: canal Por amor a Cristo e a Igreja (vídeo no YouTube); CIC 1454, 1456 e 1857; método inspirado em Santo Inácio de Loiola."}, {"numero": 13, "rotulo": "Pergunta 13", "tema": "Exame de Consciência", "secao": "Parte II – O Método dos Cinco Passos", "pergunta": "É obrigatório confessar os pecados leves?", "resposta_oficial": "Não é obrigatório confessar os pecados leves (veniais), mas é muito recomendável fazê-lo para o crescimento espiritual.", "palavras_chave": ["exame de consciencia", "confissao", "escrupulo", "contricao"], "referencia_biblica": "", "observacao": "Fonte: canal Por amor a Cristo e a Igreja (vídeo no YouTube); CIC 1454, 1456 e 1857; método inspirado em Santo Inácio de Loiola."}, {"numero": 14, "rotulo": "Pergunta 14", "tema": "Exame de Consciência", "secao": "Parte III – Discernindo e Vencendo o Escrúpulo", "pergunta": "O que é o escrúpulo?", "resposta_oficial": "O escrúpulo é um tipo de ansiedade espiritual em que a pessoa vê pecado em tudo, duvida se confessou direito, se o ato foi grave ou se houve consentimento. Ela vive atormentada, repete a mesma confissão, volta ao passado, teme ter escondido algo e não consegue descansar.\n\nO pior é quando a pessoa acha que esse tormento é sinal de santidade. Não é: trata-se de um sofrimento que muitas vezes possui um componente psicológico e merece cuidado.", "palavras_chave": ["exame de consciencia", "confissao", "escrupulo", "contricao"], "referencia_biblica": "", "observacao": "Fonte: canal Por amor a Cristo e a Igreja (vídeo no YouTube); CIC 1454, 1456 e 1857; método inspirado em Santo Inácio de Loiola."}, {"numero": 15, "rotulo": "Pergunta 15", "tema": "Exame de Consciência", "secao": "Parte III – Discernindo e Vencendo o Escrúpulo", "pergunta": "Quais são os principais sinais de escrúpulo?", "resposta_oficial": "• Confessar as mesmas coisas repetidamente, mesmo já tendo sido perdoadas;\n\n• Sentir que a confissão nunca é suficiente;\n\n• Ficar tão focado no que fez de errado a ponto de esquecer o amor de Deus;\n\n• Ter medo constante de ter cometido pecado grave por pensamentos que vieram sem querer.", "palavras_chave": ["exame de consciencia", "confissao", "escrupulo", "contricao"], "referencia_biblica": "", "observacao": "Fonte: canal Por amor a Cristo e a Igreja (vídeo no YouTube); CIC 1454, 1456 e 1857; método inspirado em Santo Inácio de Loiola."}, {"numero": 16, "rotulo": "Pergunta 16", "tema": "Exame de Consciência", "secao": "Parte III – Discernindo e Vencendo o Escrúpulo", "pergunta": "Primeira verdade contra o escrúpulo: um pensamento ruim ou sentimento involuntário é pecado?", "resposta_oficial": "Não. Sentimento não é pecado. Um pensamento ruim que vem à cabeça e é rejeitado por você não é pecado; tentação não é pecado. Para haver pecado, é necessário o consentimento da vontade.", "palavras_chave": ["exame de consciencia", "confissao", "escrupulo", "contricao"], "referencia_biblica": "", "observacao": "Fonte: canal Por amor a Cristo e a Igreja (vídeo no YouTube); CIC 1454, 1456 e 1857; método inspirado em Santo Inácio de Loiola."}, {"numero": 17, "rotulo": "Pergunta 17", "tema": "Exame de Consciência", "secao": "Parte III – Discernindo e Vencendo o Escrúpulo", "pergunta": "Segunda verdade: é necessário voltar a confessar pecados que já foram perdoados?", "resposta_oficial": "Não. O que já foi confessado já está perdoado e não precisa voltar à tona. Quando Deus perdoa, Ele esquece; somos nós que ficamos remoendo o passado.", "palavras_chave": ["exame de consciencia", "confissao", "escrupulo", "contricao"], "referencia_biblica": "", "observacao": "Fonte: canal Por amor a Cristo e a Igreja (vídeo no YouTube); CIC 1454, 1456 e 1857; método inspirado em Santo Inácio de Loiola."}, {"numero": 18, "rotulo": "Pergunta 18", "tema": "Exame de Consciência", "secao": "Parte III – Discernindo e Vencendo o Escrúpulo", "pergunta": "Terceira verdade: o que fazer quando há uma dúvida real sobre se algo foi pecado grave?", "resposta_oficial": "Em geral, pode-se confessar o fato exatamente como dúvida, e o sacerdote ajudará a discernir. A dúvida não é motivo para desespero.", "palavras_chave": ["exame de consciencia", "confissao", "escrupulo", "contricao"], "referencia_biblica": "", "observacao": "Fonte: canal Por amor a Cristo e a Igreja (vídeo no YouTube); CIC 1454, 1456 e 1857; método inspirado em Santo Inácio de Loiola."}, {"numero": 19, "rotulo": "Pergunta 19", "tema": "Exame de Consciência", "secao": "Parte III – Discernindo e Vencendo o Escrúpulo", "pergunta": "Quarta verdade — a mais importante: qual é o remédio decisivo para quem sofre de escrúpulos?", "resposta_oficial": "Escolher um confessor e obedecer a ele. Os santos fizeram isso; o próprio Santo Inácio de Loiola, que passou por escrúpulos duros na juventude, deixou regras cuja essência é não decidir sozinho e confiar no confessor. Se o padre diz que você não precisa confessar algo, acredite nele.", "palavras_chave": ["exame de consciencia", "confissao", "escrupulo", "contricao"], "referencia_biblica": "", "observacao": "Fonte: canal Por amor a Cristo e a Igreja (vídeo no YouTube); CIC 1454, 1456 e 1857; método inspirado em Santo Inácio de Loiola."}, {"numero": 20, "rotulo": "Pergunta 20", "tema": "Exame de Consciência", "secao": "Parte IV – O Extremo Oposto e a Medida de Ouro", "pergunta": "Qual é o oposto do escrúpulo e por que devemos evitá-lo?", "resposta_oficial": "É a consciência frouxa ou laxa, que acha que nada é pecado. Por isso, a honestidade consigo mesmo diante de Deus continua sendo necessária.", "palavras_chave": ["exame de consciencia", "confissao", "escrupulo", "contricao"], "referencia_biblica": "", "observacao": "Fonte: canal Por amor a Cristo e a Igreja (vídeo no YouTube); CIC 1454, 1456 e 1857; método inspirado em Santo Inácio de Loiola."}, {"numero": 21, "rotulo": "Pergunta 21", "tema": "Exame de Consciência", "secao": "Parte IV – O Extremo Oposto e a Medida de Ouro", "pergunta": "Qual é a medida segura para saber se o exame de consciência foi bem feito?", "resposta_oficial": "O exame de consciência deve nos levar a Deus, e não a nós mesmos. A medida é clara: se depois do exame você se sente mais amado, é sinal de que foi bem feito; se você se sente esmagado, algo saiu do caminho.", "palavras_chave": ["exame de consciencia", "confissao", "escrupulo", "contricao"], "referencia_biblica": "", "observacao": "Fonte: canal Por amor a Cristo e a Igreja (vídeo no YouTube); CIC 1454, 1456 e 1857; método inspirado em Santo Inácio de Loiola."}, {"numero": 22, "rotulo": "Pergunta 22", "tema": "Exame de Consciência", "secao": "Parte IV – O Extremo Oposto e a Medida de Ouro", "pergunta": "Como resumir, em uma sequência prática, tudo o que é preciso guardar?", "resposta_oficial": "Peça luz; agradeça; examine com um critério claro; peça perdão e proponha um passo concreto; confesse com simplicidade; e, no fim, confie.", "palavras_chave": ["exame de consciencia", "confissao", "escrupulo", "contricao"], "referencia_biblica": "", "observacao": "Fonte: canal Por amor a Cristo e a Igreja (vídeo no YouTube); CIC 1454, 1456 e 1857; método inspirado em Santo Inácio de Loiola."}, {"numero": 23, "rotulo": "Pergunta 23", "tema": "Exame de Consciência", "secao": "Parte IV – O Extremo Oposto e a Medida de Ouro", "pergunta": "Qual é a verdadeira imagem da confissão para afastar o medo?", "resposta_oficial": "A confissão não é um tribunal onde se torce para sair absolvido; é o abraço de um Pai que já estava esperando. Por isso, deve-se fazer o exame com calma e ir, sem medo, ao encontro d'Ele.", "palavras_chave": ["exame de consciencia", "confissao", "escrupulo", "contricao"], "referencia_biblica": "", "observacao": "Fonte: canal Por amor a Cristo e a Igreja (vídeo no YouTube); CIC 1454, 1456 e 1857; método inspirado em Santo Inácio de Loiola."}];
+
+const norm = s => (s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+const $ = id => document.getElementById(id);
+
+ITENS.forEach(it => {
+  it._alvo = norm([it.pergunta, it.tema, it.secao, (it.palavras_chave || []).join(" "), it.resposta_oficial].join(" "));
+});
+
+function el(tag, cls, texto) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (texto !== undefined) e.textContent = texto;
+  return e;
+}
+
+function agrupa(itens, chave) {
+  const m = new Map();
+  itens.forEach(i => {
+    const k = chave(i);
+    if (!m.has(k)) m.set(k, []);
+    m.get(k).push(i);
+  });
+  return m;
+}
+
+function minNum(itens) {
+  return Math.min(...itens.map(i => i.numero));
+}
+
+function ordenaPorNumero(mapa) {
+  return Array.from(mapa.entries()).sort((a, b) => minNum(a[1]) - minNum(b[1]));
+}
+
+function intervalo(itens) {
+  const nums = itens.map(i => i.numero);
+  return `Perguntas ${Math.min(...nums)}-${Math.max(...nums)}`;
+}
+
+function resumo(texto) {
+  return texto.length > 280 ? texto.slice(0, 280).trimEnd() + "..." : texto;
+}
+
+function titulo(it) {
+  return it.pergunta ? `${it.numero}) ${it.pergunta}` : `§ ${it.numero}`;
+}
+
+function mostrarLista() {
+  $("detalhe").hidden = true;
+  $("lista").hidden = false;
+  window.scrollTo(0, 0);
+}
+
+function botaoVoltar(fn) {
+  const b = el("button", "botao-seta", "◄ Voltar");
+  b.type = "button";
+  b.onclick = fn;
+  return b;
+}
+
+function viewTemas() {
+  mostrarLista();
+  const lista = $("lista");
+  lista.innerHTML = "";
+  ordenaPorNumero(agrupa(ITENS, i => i.tema)).forEach(([tema, itens]) => {
+    lista.appendChild(el("div", "parte", tema));
+    lista.appendChild(el("div", "intervalo", intervalo(itens)));
+    ordenaPorNumero(agrupa(itens, i => i.secao)).forEach(([secao, grupo]) => {
+      const linha = el("div", "linha");
+      const link = el("span", "link", secao);
+      link.onclick = () => viewItens(grupo, secao, viewTemas);
+      linha.appendChild(link);
+      linha.appendChild(document.createTextNode(` (${intervalo(grupo)})`));
+      lista.appendChild(linha);
+    });
+  });
+}
+
+function viewItens(itens, titulo_, voltar, limite = 60) {
+  mostrarLista();
+  const lista = $("lista");
+  lista.innerHTML = "";
+  lista.appendChild(botaoVoltar(voltar));
+  lista.appendChild(el("div", "parte", titulo_));
+  if (!itens.length) {
+    lista.appendChild(el("p", "vazio", "Nada encontrado. Tente outra palavra."));
+    return;
+  }
+  itens.slice(0, limite).forEach(it => {
+    const linha = el("div", "linha clicavel");
+    linha.onclick = () => abrir(it, () => viewItens(itens, titulo_, voltar, limite));
+    linha.appendChild(el("span", "link", it.rotulo || `§ ${it.numero}`));
+    linha.appendChild(document.createTextNode(" — " + (it.pergunta || resumo(it.resposta_oficial))));
+    lista.appendChild(linha);
+  });
+  if (itens.length > limite) {
+    const b = el("button", "botao-seta mais", `Mostrar mais (${limite} de ${itens.length})`);
+    b.type = "button";
+    b.onclick = () => viewItens(itens, titulo_, voltar, limite + 60);
+    lista.appendChild(b);
+  }
+}
+
+function abrir(it, voltar) {
+  $("lista").hidden = true;
+  $("detalhe").hidden = false;
+  window.scrollTo(0, 0);
+  $("voltar").onclick = voltar;
+  $("d-cab").textContent = `${it.tema} · ${it.secao}`;
+  $("d-titulo").textContent = titulo(it);
+  $("d-texto").textContent = it.resposta_oficial;
+  $("d-ref").hidden = !it.referencia_biblica;
+  $("d-ref").textContent = it.referencia_biblica ? "Referência: " + it.referencia_biblica : "";
+  $("d-obs").hidden = !it.observacao;
+  $("d-obs").textContent = it.observacao || "";
+}
+
+function mostrarBusca(termo) {
+  if (/^\d+$/.test(termo)) {
+    return viewItens(ITENS.filter(i => String(i.numero) === termo), `Parágrafo ${termo}`, viewTemas);
+  }
+  const termos = norm(termo).split(/\s+/);
+  viewItens(ITENS.filter(i => termos.every(p => i._alvo.includes(p))), `Resultados para "${termo}"`, viewTemas);
+}
+
+function aplicaTema(t) {
+  document.body.setAttribute("data-tema", t);
+  $("tema").textContent = t === "escuro" ? "☀ Claro" : "☾ Escuro";
+  try { localStorage.setItem("catecismo-tema", t); } catch (e) { /* sem armazenamento: segue sem salvar */ }
+}
+
+$("tema").onclick = () => aplicaTema(document.body.getAttribute("data-tema") === "escuro" ? "claro" : "escuro");
+
+$("busca").addEventListener("input", e => {
+  const termo = e.target.value.trim();
+  if (!termo) return viewTemas();
+  mostrarBusca(termo);
+});
+
+let temaInicial = "claro";
+try { temaInicial = localStorage.getItem("catecismo-tema") || "claro"; } catch (e) { /* ignora */ }
+aplicaTema(temaInicial);
+
+let ESCALA = 1;
+try { ESCALA = parseFloat(localStorage.getItem("catecismo-escala")) || 1; } catch (e) { /* ignora */ }
+
+function aplicaEscala(v) {
+  ESCALA = Math.round(Math.min(2.2, Math.max(0.8, v)) * 100) / 100;
+  document.documentElement.style.fontSize = (16 * ESCALA) + "px";
+  try { localStorage.setItem("catecismo-escala", String(ESCALA)); } catch (e) { /* ignora */ }
+}
+
+$("menos").onclick = () => aplicaEscala(ESCALA - 0.15);
+$("mais").onclick = () => aplicaEscala(ESCALA + 0.15);
+aplicaEscala(ESCALA);
+viewTemas();
+</script>
+</body>
+</html>
